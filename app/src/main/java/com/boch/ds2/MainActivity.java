@@ -4,17 +4,21 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 import android.widget.ListView;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
 
 public class MainActivity extends AppCompatActivity {
     ArrayList<Expert> experts;  // liste mta3 les experts
     ListView lvExperts;  // listview mta3 les experts
     ExpertAdapter adapter; // adaptateur mta3 liste experts
+    CheckBox cbDisponible;   // checkbox mta3 disponibilité
+    ArrayList<Expert> expertsFiltres; // liste mta3 experts ba3d filtrage
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        // nsan3ou liste fergha bech n7ottou feha les experts
-        experts = new ArrayList<>();
+        experts = new ArrayList<>();  // nsan3ou liste fergha bech n7ottou feha les experts
+        expertsFiltres = new ArrayList<>(); // nsan3ou liste filtrée fergha
         // n3abbiw liste b 12 experts
         // experts.add nzid expert fil liste ou new Expert nsan3 objet Expert jdid
         experts.add(new Expert("Ali Ben Salem", "Plombier", 40, "20111222", "ali@gmail.com", 36.80, 10.18, true, R.mipmap.ic_launcher));
@@ -30,10 +34,27 @@ public class MainActivity extends AppCompatActivity {
         experts.add(new Expert("Amira Jebali", "Climatisation", 75, "77441122", "amira@gmail.com", 36.69, 10.21, false, R.mipmap.ic_launcher));
         experts.add(new Expert("Sarra Chaabane", "Machine a cafe", 40, "22558899", "sarra@gmail.com", 36.71, 10.19, true, R.mipmap.ic_launcher));
 
-        lvExperts = findViewById(R.id.lv_experts_bbf);  // norbtou variable listview b composant XML
-        adapter = new ExpertAdapter(this, experts);  // nsan3ou adaptateur
-        lvExperts.setAdapter(adapter);// naffichiw experts fil listview
-
+        // norbtou listview w checkbox b interface XML
+        lvExperts = findViewById(R.id.lv_experts_bbf);
+        cbDisponible = findViewById(R.id.cb_disponible_bbf);
+        expertsFiltres.addAll(experts); // n3abbiw liste filtrée b liste originale
+        adapter = new ExpertAdapter(this, expertsFiltres); // nsan3ou adaptateur
+        lvExperts.setAdapter(adapter); // naffichiw experts fil listview
+        cbDisponible.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { /* ki l utilisateur ya3mel check wala ynahi check*/
+            @Override
+            // Android y3ayet lel onCheckedChanged kol mara el checkbox tetbadel
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                expertsFiltres.clear();   // nfarghou liste filtre 9bal ma n3awdou n3abbiwha
+                if(isChecked) { /*  ken checkbox ma3moula check*/
+                    for(Expert e : experts) {  /* ndourou 3la liste originale mta3 les experts*/
+                        if(e.isEstDisponible()) // ken l expert disponible
+                        { expertsFiltres.add(e);   /*nzidouh fil liste filtrée */  }
+                    }
+                }
+                else { expertsFiltres.addAll(experts);  /*ken ma fama ch check n'affichiw les experts lkol*/ }
+                adapter.notifyDataSetChanged();     // nrafrichiw listview bech tabda taffichi les données jdod
+            }
+        });
 
 
     }
