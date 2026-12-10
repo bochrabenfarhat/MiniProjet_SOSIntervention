@@ -1,6 +1,7 @@
 # MiniProjet_SOSIntervention
 
 ## Description
+
 SOS Intervention est une application Android développée dans le cadre du module Développement Mobile (DS2).
 
 L'application permet de consulter une liste d'experts, filtrer les experts disponibles et afficher une fiche détaillée pour chaque expert.
@@ -25,13 +26,14 @@ L'application permet de consulter une liste d'experts, filtrer les experts dispo
 
 - Java
 - Android Studio
+- XML
 - ListView
 - Intent
-- XML
 
 ## Projet
+
 Mini-projet DS2 - Développement Mobile
 
-## Etudiante 
-Bochra Ben Farhat - A07
+## Étudiante
 
+**Bochra Ben Farhat - A07**
