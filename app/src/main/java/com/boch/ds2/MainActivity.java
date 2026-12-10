@@ -6,6 +6,9 @@ import java.util.ArrayList;
 import android.widget.ListView;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.content.Intent;
+import android.widget.AdapterView;
+import android.view.View;
 
 public class MainActivity extends AppCompatActivity {
     ArrayList<Expert> experts;  // liste mta3 les experts
@@ -42,17 +45,33 @@ public class MainActivity extends AppCompatActivity {
         lvExperts.setAdapter(adapter); // naffichiw experts fil listview
         cbDisponible.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { /* ki l utilisateur ya3mel check wala ynahi check*/
             @Override
-            // Android y3ayet lel onCheckedChanged kol mara el checkbox tetbadel
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) /* Android y3ayet lel onCheckedChanged kol mara el checkbox tetbadel*/ {
                 expertsFiltres.clear();   // nfarghou liste filtre 9bal ma n3awdou n3abbiwha
                 if(isChecked) { /*  ken checkbox ma3moula check*/
                     for(Expert e : experts) {  /* ndourou 3la liste originale mta3 les experts*/
                         if(e.isEstDisponible()) // ken l expert disponible
                         { expertsFiltres.add(e);   /*nzidouh fil liste filtrée */  }
-                    }
-                }
-                else { expertsFiltres.addAll(experts);  /*ken ma fama ch check n'affichiw les experts lkol*/ }
-                adapter.notifyDataSetChanged();     // nrafrichiw listview bech tabda taffichi les données jdod
+                    }}
+                else { expertsFiltres.addAll(experts);} /*ken ma fama ch check n'affichiw les experts lkol*/
+                adapter.notifyDataSetChanged();} // nrafrichiw listview bech tabda taffichi les données jdod
+        });
+        lvExperts.setOnItemClickListener(new AdapterView.OnItemClickListener(){ /* ki l utilisateur yenzel 3la ligne fil ListView*/
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Expert expert = expertsFiltres.get(position);  // njibou l expert elli dghat 3lih l utilisateur
+                Intent i = new Intent(MainActivity.this, DetailActivity.class); /*nasan3ou Intent bech nemchiw men MainActivity lel DetailActivity*/
+                // nab3thou ma3loumet l expert
+                i.putExtra("BBF_NOM", expert.getNom()); //nab3thou esm l expert
+                i.putExtra("BBF_SPECIALITE", expert.getSpecialite()); // nab3thou spécialité
+                i.putExtra("BBF_TARIF", expert.getTarifHoraire()); //nab3thou tarif horaire
+                i.putExtra("BBF_TELEPHONE", expert.getTelephone()); //nab3thou numéro téléphone
+                i.putExtra("BBF_EMAIL", expert.getEmail()); //nab3thou email
+                /*nab3thou coordonnées GPS  Bech nesta3mlouhom fel bouton Localiser*/
+                i.putExtra("BBF_LATITUDE", expert.getLatitude());
+                i.putExtra("BBF_LONGITUDE", expert.getLongitude());
+                i.putExtra("BBF_DISPONIBLE", expert.isEstDisponible()); // nab3thou disponibilité
+                i.putExtra("BBF_POSITION", position + 1);    // rang mta3 l expert fil liste
+                startActivity(i); // n7ellou DetailActivity
             }
         });
 
