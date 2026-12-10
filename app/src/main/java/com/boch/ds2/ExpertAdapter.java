@@ -44,7 +44,11 @@ public class ExpertAdapter extends ArrayAdapter<Expert> /*adaptateur mta3 liste 
         tarif.setText(expert.getTarifHoraire() + " DT/h");/*naffichiw tarif horaire*/
 
         image.setImageResource(expert.getIconeResId());
-
+        // nbadlou loun carré disponibilité 7asb état mta3 l expert
+        if(expert.isEstDisponible())  // expert disponible carré vert
+        {dispo.setBackgroundColor(android.graphics.Color.GREEN);}
+        else {dispo.setBackgroundColor(android.graphics.Color.RED);} // expert non disponible carré rouge
+        // narja3ou ligne l ListView ba3d ma 3abbineha données
         return convertView;
     }
 }
